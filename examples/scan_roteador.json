@@ -1,0 +1,19 @@
+{
+  "scan_info": {
+    "datetime": "2026-02-26",
+    "target": "192.168.1.1",
+    "ports": "80,443"
+  },
+  "results": [
+    {
+      "port": 80,
+      "service": "http",
+      "product": "HTTP Server"
+    },
+    {
+      "port": 443,
+      "service": "https",
+      "product": "HTTP Server"
+    }
+  ]
+}

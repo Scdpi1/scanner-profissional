@@ -1,0 +1,112 @@
+# 🔍 Scanner Profissional de Redes (Scapy + Nmap)
+
+Scanner híbrido de alto desempenho que combina a velocidade do Scapy com a profundidade do Nmap.
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Scapy](https://img.shields.io/badge/Scapy-2.5%2B-orange)
+![Nmap](https://img.shields.io/badge/Nmap-7.80%2B-red)
+
+## 🚀 Características
+
+- **Fase 1:** Scan rápido com Scapy (SYN scan multithread) - **0.5s por host**
+- **Fase 2:** Enumeração completa com Nmap (versões, scripts, OS)
+- **Alvos:** IP único, CIDR, intervalos, listas
+- **Portas:** Top portas, intervalos, listas personalizadas
+- **Saída:** JSON, CSV, TXT
+- **Performance:** 500+ threads, delay ajustável
+- **Checkpoints:** Salva progresso, resistente a interrupções
+- **Cores:** Output colorido no terminal
+
+## 📦 Instalação
+
+```bash
+# Clone o repositório
+git clone https://github.com/Scdpi1/scanner-profissional.git
+cd scanner-profissional
+
+# Instale as dependências
+pip install -r requirements.txt
+
+# Instale o Nmap (se não tiver)
+sudo apt install nmap  # Debian/Ubuntu/Kali
+```
+
+## ⚡ Exemplos de uso
+
+### Scan em localhost (teste rápido)
+```bash
+sudo python3 scanner.py 127.0.0.1
+```
+
+### Scan em roteador local (portas HTTP/HTTPS)
+```bash
+sudo python3 scanner.py 192.168.1.1 -p 80,443 -v
+```
+**Resultado obtido:**
+```
+✅ 80/tcp - http (HTTP Server)
+✅ 443/tcp - https (HTTP Server)
+```
+
+### Scan em rede local (top portas)
+```bash
+sudo python3 scanner.py 192.168.1.0/24 -p top -o rede_local.json
+```
+
+### Scan completo com relatório
+```bash
+sudo python3 scanner.py 10.0.0.1 -p 1-1000 -o scan_completo.csv
+```
+
+## 📊 Exemplo de saída JSON
+
+```json
+{
+  "scan_info": {
+    "datetime": "2026-02-26T15:30:00",
+    "target": "192.168.1.1",
+    "total_hosts": 1
+  },
+  "summary": {
+    "hosts_with_open_ports": 1,
+    "total_open_ports": 2
+  },
+  "detailed_scan_results": {
+    "192.168.1.1": [
+      {
+        "port": "80",
+        "protocol": "tcp",
+        "service": "http",
+        "product": "HTTP Server"
+      },
+      {
+        "port": "443",
+        "protocol": "tcp",
+        "service": "https",
+        "product": "HTTP Server"
+      }
+    ]
+  }
+}
+```
+
+## 📈 Performance
+
+| Scan | Tempo | Portas |
+|------|-------|--------|
+| Scapy (rápido) | 0.53s | 3 portas |
+| Nmap (detalhado) | 158s | 2 portas |
+| Total | 159s | - |
+
+## 🛡️ Aviso Legal
+
+Este script é para **fins educacionais e testes autorizados**. Use apenas em redes que você possui permissão para escanear. O uso não autorizado é crime (Lei 12.737/2012 - Carolina Dieckmann).
+
+## 📄 Licença
+
+MIT © Iskender Chanazaroff
+
+## 🤝 Contribuições
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.
